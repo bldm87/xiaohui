@@ -1,0 +1,5 @@
+# dsh-desk-inject bundle patch
+# id / name 必须与 package.json 的 name 完全一致。
+- insert:
+    - id: dsh-desk-inject
+      name: dsh-desk-inject
