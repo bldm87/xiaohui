@@ -1,7 +1,7 @@
 {
   "name": "dsh-desk-inject",
-  "version": "0.7.0",
-  "description": "把「台面」（五行指针）放进系统提示词，每步现读；按会话各用各的；带已读清单和过期提醒。",
+  "version": "0.11.0",
+  "description": "把「台面」（五行指针）放进系统提示词，每步现读；按会话各用各的；带已读清单、过期提醒、每步账和回档测评。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -12,7 +12,7 @@
   "bin": {
     "desk": "lib/desk-cli.js"
   },
-  "files": ["lib", "cordis.patch.yml", "README.md", "LICENSE"],
+  "files": ["lib", "cordis.patch.yml", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
     "test": "node --test"
   },
