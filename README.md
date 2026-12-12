@@ -43,7 +43,27 @@ dsh plugin add <本目录或仓库地址>
 
 取用顺序：先找本会话的；没有、或文件坏了，退回默认。
 
-**插件只负责"推"，不负责"写"**——写回由 agent（或你）完成。
+## 闭环怎么转
+
+```
+注入      每个 step 现读 state，把台面放进系统提示词
+取         按「手边」的路径去读，不凭记忆
+记已读     desk read <路径>  →  下一轮台面出现「已读（别重读）」
+写回       desk stop/next <文本>  →  下一轮台面就是新的
+防过期     30 分钟没动，台面里出现 ⚠ 提醒
+```
+
+`desk` 是这个包带的命令（`npx desk` / `node lib/desk-cli.js`）：
+
+| 命令 | 作用 |
+|---|---|
+| `desk status` | 看当前台面 |
+| `desk read <路径>` | 记一笔"读过了"（去重、留最近 20 条） |
+| `desk stop <文本>` | 改"停在哪" |
+| `desk next <文本>` | 改"下一步" |
+| `desk touch` | 只打时间戳（表示台面还新鲜） |
+
+会话用 `DSH_DESK_SESSION=<sessionId>` 指定；不给就写默认的 `state.json`。
 
 ## 环境变量
 
@@ -64,13 +84,14 @@ dsh plugin add <本目录或仓库地址>
 ## 测试
 
 ```
-npm test     # node --test，8 条：会话优先/退回/坏文件/渲染
+npm test     # node --test：14 条（会话优先/退回/坏文件/渲染/已读/过期）
 ```
 
 ## 已知限制
 
 - 只在 Windows + DSH Desktop 4.x 上验过
-- 台面内容要人（或 agent）写回；不写就停在旧的——这是设计，不是 bug
+- 写回仍要 agent 或人触发（`desk stop/next` 便宜，但没人是自动的）
+- **只负责"推台面"，不负责"决定取什么"**——路由/检索不在本插件里
 - section 变化会让前缀缓存失效；所以只有 state 真变了才变一次
 
 ## License
