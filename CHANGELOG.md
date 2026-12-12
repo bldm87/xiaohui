@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.0
+
+- 自己按真实上下文压一刀：每轮结束（`turn/end`）看账行里的真实 `ctx`（provider 报的 input+hit），
+  超过 `DSH_DESK_COMPACT_AT`（默认 420000）就调 `ctx.compaction.compactNow()` 压一次；`0` 关掉
+- 为什么不用宿主的自动压缩：web-app 这一层把 host 的 `compaction-basic` 设成 `disabled`，
+  真正生效的实例在 agent preset 里，profile patch 改的那条是死行；而且它判压力用的是
+  `tokenMeter` 的估算（字符数/4），中文会被低估，实测 1.68M 字符 ≈ 419k 估算 vs 472k 真实
+- 为什么挑轮末：`compactNow` 只对空闲会话成立（轮中调用抛 `busy`），轮末正好是任务边界，
+  不会把没干完的活掐断
+- 新增纯函数 `shouldAutoCompact(stats, limit, minCalls)`：起手 20 步内不压，避免刚开局就动刀
+
 ## 0.11.0
 
 - 账行不再重载归零：开局把宿主自己写的会话日志（`~/.dsh/sessions/<ws>/<会话>/session.v4.jsonl.zstd`）整份读进来当基线，之后只累加内存增量。8 万写成 2 千这种事不会再发生

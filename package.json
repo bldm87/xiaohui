@@ -1,6 +1,6 @@
 {
   "name": "dsh-desk-inject",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "把「台面」（五行指针）放进系统提示词，每步现读；按会话各用各的；带已读清单、过期提醒、每步账和回档测评。",
   "type": "module",
   "main": "lib/index.js",
