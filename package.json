@@ -1,18 +1,21 @@
 {
   "name": "dsh-desk-inject",
-  "version": "0.12.0",
+  "version": "0.20.3",
   "description": "把「台面」（五行指针）放进系统提示词，每步现读；按会话各用各的；带已读清单、过期提醒、每步账和回档测评。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./desk": "./lib/desk.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "bin": {
     "desk": "lib/desk-cli.js"
   },
-  "files": ["lib", "cordis.patch.yml", "README.md", "CHANGELOG.md", "LICENSE"],
+  "files": ["lib", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
     "test": "node --test"
   },
@@ -21,6 +24,14 @@
   "license": "MIT",
   "keywords": ["dsh", "dsh-plugin", "context", "memory", "workbench", "attention"],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" }
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
   }
 }

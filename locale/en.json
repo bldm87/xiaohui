@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Desk",
+    "description": "Puts a disk-backed desk of pointers into the system prompt, routes chat versus work, and adds a per-turn mode switch under the composer.",
+    "detail": "docs/DETAIL.md"
+  }
+}

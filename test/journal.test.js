@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { apply } from '../lib/index.js';
-import { appendJournal, clip, isHumanUserMessage, sizeOf, textOf } from '../lib/journal.js';
+import { appendGate, appendJournal, clip, isHumanUserMessage, readGate, renderGate, sizeOf, summarizeGate, textOf } from '../lib/journal.js';
 
 function home() {
   return mkdtempSync(join(tmpdir(), 'dsh-desk-'));
@@ -24,6 +24,21 @@ test('clip 压成一行并截断', () => {
   assert.equal(clip('  a\n\nb  '), 'a b');
   assert.equal(clip('x'.repeat(700)).length, 600);
   assert.equal(clip(null), '');
+});
+
+test('分档日志：记下决策，能把用户口令纠错的样本拎出来', () => {
+  const h = home();
+  appendGate(h, { sessionId: 's1', user: '在吗', mode: 'chat', why: '闲聊开场', rule: 'chat-open' });
+  appendGate(h, { sessionId: 's1', user: '工程：今天好累', mode: 'work', rule: 'forced', auto: 'chat' });
+  appendGate(h, { sessionId: 's1', user: '闲聊：改一下脚本', mode: 'chat', rule: 'forced', auto: 'work' });
+  const rows = readGate(h);
+  assert.equal(rows.length, 3);
+  const s = summarizeGate(rows);
+  assert.equal(s.n, 3);
+  assert.equal(s.byMode.chat, 2);
+  assert.equal(s.corrections.length, 2);
+  assert.match(renderGate(rows), /纠错样本（自动判错、用户口令改对）：2 条/);
+  assert.match(renderGate(rows), /自动=work → 人定=chat/);
 });
 
 test('textOf 从消息里取纯文本', () => {
